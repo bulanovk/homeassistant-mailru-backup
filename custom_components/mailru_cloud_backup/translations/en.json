@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mail.ru Cloud",
+        "description": "Enter your Mail.ru account email and an app password with full Cloud access. Create an app password at https://account.mail.ru/user/2-step-auth/passwords/ (requires two-factor authentication). Note: the app password grants access to the whole cloud, not only the backup folder — the folder is an organization convention, not an authorization boundary.",
+        "data": {
+          "email": "Email",
+          "app_password": "App password",
+          "instance_folder": "Instance folder"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Mail.ru Cloud",
+        "description": "Enter a new app password for {email}.",
+        "data": {
+          "app_password": "App password"
+        }
+      },
+      "migration_hint": {
+        "title": "Move existing backups",
+        "description": "The backup folder changed. Backups in the old location ({old_path}) are not moved automatically and will not be listed anymore. To keep them, open the Mail.ru Cloud web interface and move the files from {old_path} to {new_path}, moving each backup .tar together with its .metadata.json file."
+      }
+    },
+    "error": {
+      "invalid_auth": "Authentication failed. Check the email and the app password.",
+      "access_denied": "Access denied. The app password must have full Cloud access.",
+      "cannot_connect": "Cannot connect to Mail.ru Cloud.",
+      "folder_is_file": "The backup path is occupied by a file.",
+      "invalid_folder": "Invalid folder name.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account and folder are already configured.",
+      "unknown": "Reconfiguration was cancelled or expired."
+    }
+  }
+}
