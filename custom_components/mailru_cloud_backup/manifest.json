@@ -1,6 +1,7 @@
 {
   "domain": "mailru_cloud_backup",
   "name": "Mail.ru Cloud Backup",
+  "categories": ["computers_network"],
   "codeowners": ["@bulanovk"],
   "config_flow": true,
   "dependencies": ["backup"],
