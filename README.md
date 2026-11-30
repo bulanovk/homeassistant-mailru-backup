@@ -24,15 +24,25 @@
 > чеклисту [`docs/live-gates.md`](docs/live-gates.md). Не считайте интеграцию
 > «production-tested», пока гейты не пройдены.
 
-## Установка через HACS
+## Установка через HACS / Marketplace
 
-1. Убедитесь, что [HACS](https://hacs.xyz) установлен.
-2. HACS → ⋮ (меню) → **Custom repositories**.
-3. Repository: `https://github.com/bulanovk/homeassistant-mailru-backup`,
+Начиная с HA **2026.11** HACS встроен в Home Assistant как **Marketplace** —
+отдельно устанавливать его не нужно. На HA **2026.6–2026.10** сначала
+установите [HACS](https://hacs.xyz). Формат репозитория (`hacs.json`) у
+Marketplace тот же, что у HACS.
+
+**В один клик:** [добавить этот репозиторий в HACS / Marketplace](https://my.home-assistant.io/redirect/hacs_repository/?owner=bulanovk&repository=homeassistant-mailru-backup&category=integration) —
+ссылка откроет ваш инстанс Home Assistant. После установки и перезапуска:
+[открыть форму добавления интеграции](https://my.home-assistant.io/redirect/config_flow_start/?domain=mailru_cloud_backup).
+
+Вручную через интерфейс:
+
+1. HACS / Marketplace → ⋮ (меню) → **Custom repositories**.
+2. Repository: `https://github.com/bulanovk/homeassistant-mailru-backup`,
    Category: **Integration**. Нажмите **Add**.
-4. Найдите **Mail.ru Cloud Backup** в HACS и установите.
-5. Перезапустите Home Assistant.
-6. **Настройки → Устройства и службы → Добавить интеграцию → Mail.ru Cloud Backup**.
+3. Найдите **Mail.ru Cloud Backup** и установите.
+4. Перезапустите Home Assistant.
+5. **Настройки → Устройства и службы → Добавить интеграцию → Mail.ru Cloud Backup**.
 
 Вручную: скопируйте `custom_components/mailru_cloud_backup` в каталог
 `config/custom_components/` вашего HA и перезапустите HA.
@@ -102,7 +112,7 @@ sidecar. Если указать **ту же папку**, оба клиента
 
 1. Сначала удалите entry интеграции в UI (**Настройки → Устройства и службы →
    Mail.ru Cloud Backup → Удалить**).
-2. Затем удалите файлы интеграции (через HACS или вручную).
+2. Затем удалите файлы интеграции (через HACS / Marketplace или вручную).
 3. **Папка с бэкапами в Облаке остаётся** — интеграция ничего не удаляет в
    Облаке при своей деинсталляции. Удалите файлы вручную, если они не нужны.
 
@@ -131,9 +141,15 @@ Assistant backup location (**Settings → System → Backups**), via the officia
 WebDAV endpoint `https://webdav.cloud.mail.ru` (`aiowebdav2`). Requires
 Home Assistant **2026.6.0+**.
 
-**Install:** HACS → Custom repositories →
+**Install:** on HA **2026.11+** HACS is built in as the **Marketplace** (no
+separate install); on 2026.6–2026.10 install [HACS](https://hacs.xyz) first.
+Then: Custom repositories →
 `https://github.com/bulanovk/homeassistant-mailru-backup` (Integration) →
 install **Mail.ru Cloud Backup** → restart HA → add the integration.
+
+One-click: [add this repository to HACS / Marketplace](https://my.home-assistant.io/redirect/hacs_repository/?owner=bulanovk&repository=homeassistant-mailru-backup&category=integration) ·
+[open the integration setup form](https://my.home-assistant.io/redirect/config_flow_start/?domain=mailru_cloud_backup)
+(after install + restart).
 
 **Auth:** an **app password** is required (account.mail.ru → Security →
 Passwords for external apps, scope "Full access to Cloud"; two-factor auth must
