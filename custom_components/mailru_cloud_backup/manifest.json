@@ -1,0 +1,14 @@
+{
+  "domain": "mailru_cloud_backup",
+  "name": "Mail.ru Cloud Backup",
+  "codeowners": ["@bulanovk"],
+  "config_flow": true,
+  "dependencies": ["backup"],
+  "documentation": "https://github.com/bulanovk/homeassistant-mailru-backup",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/bulanovk/homeassistant-mailru-backup/issues",
+  "loggers": ["aiowebdav2"],
+  "requirements": ["aiowebdav2>=0.6.2,<0.7"],
+  "version": "0.1.0"
+}

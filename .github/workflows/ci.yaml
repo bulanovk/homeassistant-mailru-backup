@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: pip install -r requirements_test.txt
+      - name: Black
+        run: black --check custom_components/ tests/
+      - name: Mypy
+        run: mypy custom_components/mailru_cloud_backup/
+        continue-on-error: true
+      - name: Pylint
+        run: pylint custom_components/mailru_cloud_backup/ --errors-only
+        continue-on-error: true
+      - name: Pytest
+        run: pytest --cov=custom_components/mailru_cloud_backup --cov-report=term-missing --cov-fail-under=55
